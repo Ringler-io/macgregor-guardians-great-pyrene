@@ -667,6 +667,13 @@ h1 em {
   text-align: center;
 }
 
+.form-note a {
+  color: var(--pine);
+  font-weight: 700;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
 .placeholder {
   display: inline-block;
   padding: 0.08rem 0.38rem;
