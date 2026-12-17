@@ -700,37 +700,9 @@ h1 em {
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 16.5rem;
-  padding: 1.35rem;
+  padding: 0.8rem;
   overflow: hidden;
   border-radius: 1.8rem;
-}
-
-.sire-card::before {
-  content: "";
-  position: absolute;
-  top: -5.5rem;
-  right: -4.5rem;
-  z-index: -1;
-  width: 15rem;
-  height: 15rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  opacity: 0.16;
-}
-
-.sire-card::after {
-  content: "";
-  position: absolute;
-  top: -2rem;
-  right: -1rem;
-  z-index: -1;
-  width: 9rem;
-  height: 9rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  opacity: 0.12;
 }
 
 .sire-card--odin {
@@ -745,53 +717,64 @@ h1 em {
   box-shadow: 0 26px 50px -36px rgba(120, 88, 49, 0.55);
 }
 
-.sire-top {
+.sire-photo {
   position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 1.2rem;
+  background: rgba(23, 47, 37, 0.18);
+}
+
+.sire-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sire-card--odin .sire-photo img {
+  object-position: 55% 45%;
+}
+
+.sire-card--sequoia .sire-photo img {
+  object-position: 50% 15%;
+}
+
+.sire-top {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  left: 1.5rem;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  pointer-events: none;
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
   padding: 0.36rem 0.72rem;
-  border: 1px solid rgba(255, 250, 242, 0.24);
+  border: 1px solid rgba(255, 250, 242, 0.28);
   border-radius: 999px;
-  background: rgba(255, 250, 242, 0.1);
+  background: rgba(23, 47, 37, 0.72);
+  color: var(--paper);
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   line-height: 1.2;
   text-transform: uppercase;
-}
-
-.sire-card--sequoia .tag {
-  border-color: rgba(31, 63, 50, 0.2);
-  background: rgba(255, 250, 242, 0.32);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .sire-paw {
   width: 1.8rem;
   height: 1.8rem;
-  opacity: 0.62;
-}
-
-.sire-watermark {
-  position: absolute;
-  top: 2.4rem;
-  right: 1rem;
-  z-index: 0;
-  color: currentColor;
-  font-family: var(--font-display);
-  font-size: 11.5rem;
-  font-weight: 600;
-  line-height: 1;
-  opacity: 0.11;
-  pointer-events: none;
-  user-select: none;
+  color: var(--paper);
+  opacity: 0.9;
+  filter: drop-shadow(0 1px 4px rgba(10, 22, 16, 0.55));
 }
 
 .sire-foot {
@@ -802,7 +785,8 @@ h1 em {
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.85rem 1rem;
-  margin-top: 5rem;
+  margin-top: auto;
+  padding: 1.1rem 0.7rem 0.65rem;
 }
 
 .sire-foot h3 {
@@ -1221,12 +1205,13 @@ h1 em {
   }
 
   .sire-card {
-    min-height: 19rem;
-    padding: 1.6rem;
+    padding: 0.9rem;
   }
 
-  .sire-foot {
-    margin-top: 6rem;
+  .sire-top {
+    top: 1.6rem;
+    right: 1.6rem;
+    left: 1.6rem;
   }
 
   .dame-note {
@@ -1326,22 +1311,21 @@ h1 em {
   }
 
   .sire-card {
-    min-height: 21rem;
-    padding: 1.9rem;
+    padding: 1rem;
+  }
+
+  .sire-top {
+    top: 1.7rem;
+    right: 1.7rem;
+    left: 1.7rem;
   }
 
   .sire-foot {
-    margin-top: 7rem;
+    padding: 1.25rem 0.8rem 0.75rem;
   }
 
   .sire-foot h3 {
     font-size: 4rem;
-  }
-
-  .sire-watermark {
-    top: 2.2rem;
-    right: 1.4rem;
-    font-size: 14rem;
   }
 
   .stud-grid {
