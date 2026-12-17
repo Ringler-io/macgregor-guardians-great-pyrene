@@ -174,29 +174,35 @@
           <p class="prefer-call">Prefer to talk? <a href="tel:+13072074976">Call 307-207-4976</a></p>
         </div>
 
-        <form class="interest-form" action="mailto:office@roseglass.dev" method="post" enctype="text/plain">
+        <form class="interest-form" id="interest-form" method="post" action="/_ringler/collect/interest">
           <h3 class="form-title">Join the interest list</h3>
+          <p class="interest-count" id="interest-count" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.8l2.4 2.3 4.6-4.9"/></svg>
+            <span id="interest-count-text"></span>
+          </p>
           <p class="form-lede">Tell us how to reach you and what you are interested in.</p>
+
+          <input type="text" name="_hp" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
 
           <div class="field">
             <label for="name">Your name</label>
-            <input id="name" name="Name" type="text" autocomplete="name" placeholder="First and last name" required>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
           </div>
 
           <div class="field-row">
             <div class="field">
               <label for="phone">Phone</label>
-              <input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your phone number">
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your phone number">
             </div>
             <div class="field">
               <label for="email">Email</label>
-              <input id="email" name="Email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address">
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address">
             </div>
           </div>
 
           <div class="field">
-            <label for="interest">I’m interested in</label>
-            <select id="interest" name="Interest">
+            <label for="interest-choice">I’m interested in</label>
+            <select id="interest-choice" name="interest-choice">
               <option>A future litter</option>
               <option>Stud service</option>
               <option>A general question</option>
@@ -205,17 +211,28 @@
 
           <div class="field">
             <label for="note">Anything we should know? <span class="optional">Optional</span></label>
-            <textarea id="note" name="Note" rows="3" placeholder="Timing, questions, or anything else."></textarea>
+            <textarea id="note" name="message" rows="3" placeholder="Timing, questions, or anything else."></textarea>
           </div>
 
-          <button class="btn btn-primary btn-wide" type="submit">
+          <button class="btn btn-primary btn-wide" type="submit" id="interest-submit">
             Send my interest
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 6h16v12H4zM4 7l8 6 8-6"/>
             </svg>
           </button>
-          <p class="form-note">This opens your email app to send the note to <a href="mailto:office@roseglass.dev">office@roseglass.dev</a>.</p>
+          <p class="form-status form-status--error" id="interest-error" hidden></p>
+          <p class="form-note">We’ll get back to you by phone. You can also email <a href="mailto:office@roseglass.dev">office@roseglass.dev</a>.</p>
         </form>
+
+        <div class="interest-done" id="interest-done" hidden>
+          <h3 class="form-title">Thank you!</h3>
+          <p class="interest-done-copy">You’re on the interest list. We’ll be in touch by phone when there is news about a future litter.</p>
+          <p class="interest-count interest-count--done" id="interest-count-done" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.8l2.4 2.3 4.6-4.9"/></svg>
+            <span id="interest-count-text-done"></span>
+          </p>
+          <p class="prefer-call">Prefer to talk now? <a href="tel:+13072074976">Call 307-207-4976</a></p>
+        </div>
       </div>
     </section>
 
@@ -357,5 +374,7 @@
       <svg class="call-dock-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </div>
+
+  <script src="scripts.js" defer></script>
 </body>
 </html>
