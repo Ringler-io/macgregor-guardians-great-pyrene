@@ -1,2 +1,3 @@
-# macgregor-guardians-great-pyrene
-MacGregor Guardians Great Pyrenees — built by phone with ringler-code
+# MacGregor Guardians Great Pyrenees
+
+Built by phone with [ringler-code](https://ringler.io/code). Live at https://macgregor-guardians-great-pyrene.idelbug.com/
